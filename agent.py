@@ -15,7 +15,7 @@ from models.match import MatchContext
 from models.prediction import Prediction, MarketPrediction, MatchResultPrediction, ConfidenceLevel
 from models.team import TeamForm
 from collectors.base import BaseCollector
-from collectors.web_collector import WebCollector
+from collectors import get_collector
 from services.cache import CacheService
 from services.confidence import ConfidenceScorer
 from prompts import get_system_prompt, get_match_analysis_prompt, format_match_context
@@ -75,7 +75,7 @@ class FootballPredictionAgent:
             self._init_anthropic()
 
         # Common components
-        self.collector = collector or WebCollector()
+        self.collector = collector or get_collector(self.settings)
         self.cache = CacheService()
         self.confidence_scorer = ConfidenceScorer()
 
@@ -222,28 +222,44 @@ class FootballPredictionAgent:
         Returns:
             Prediction object
         """
-        # Extract JSON from response
-        json_match = re.search(r"\{[\s\S]*\}", response)
-
-        if json_match:
-            try:
-                data = json.loads(json_match.group())
-            except json.JSONDecodeError:
-                data = {}
-        else:
-            data = {}
+        # Extract JSON from response — try full parse first, then regex fallback
+        data = {}
+        try:
+            # Try parsing the entire response as JSON first
+            data = json.loads(response.strip())
+        except json.JSONDecodeError:
+            # Fall back to extracting JSON from within the response
+            json_match = re.search(r"\{[\s\S]*\}", response)
+            if json_match:
+                try:
+                    data = json.loads(json_match.group())
+                except json.JSONDecodeError:
+                    data = {}
 
         # Parse match result
         result_data = data.get("match_result", {})
+
+        # Extract and normalize probabilities so they always sum to ~1.0
+        home_win_prob = result_data.get("home_win_probability", 0.33)
+        draw_prob = result_data.get("draw_probability", 0.33)
+        away_win_prob = result_data.get("away_win_probability", 0.33)
+
+        prob_total = home_win_prob + draw_prob + away_win_prob
+        if prob_total > 0 and abs(prob_total - 1.0) > 0.05:
+            # Normalize to sum to 1.0
+            home_win_prob = round(home_win_prob / prob_total, 4)
+            draw_prob = round(draw_prob / prob_total, 4)
+            away_win_prob = round(away_win_prob / prob_total, 4)
+
         match_result = MatchResultPrediction(
             result=result_data.get("result", "draw"),
             confidence=result_data.get("confidence", 0.5),
             confidence_level=ConfidenceLevel.from_score(
                 result_data.get("confidence", 0.5)
             ),
-            home_win_probability=result_data.get("home_win_probability", 0.33),
-            draw_probability=result_data.get("draw_probability", 0.33),
-            away_win_probability=result_data.get("away_win_probability", 0.33),
+            home_win_probability=home_win_prob,
+            draw_probability=draw_prob,
+            away_win_probability=away_win_prob,
         )
 
         # Parse additional markets

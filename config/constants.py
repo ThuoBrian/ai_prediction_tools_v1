@@ -72,6 +72,18 @@ MARKETS: Dict[str, Dict[str, str]] = {
     },
 }
 
+# API-Football league IDs (v3)
+API_FOOTBALL_LEAGUE_IDS: Dict[str, int] = {
+    "EPL": 39,
+    "LA_LIGA": 140,
+    "BUNDESLIGA": 78,
+    "SERIE_A": 135,
+    "LIGUE_1": 61,
+    "CHAMPIONS_LEAGUE": 2,
+    "EUROPA_LEAGUE": 3,
+    "MLS": 253,
+}
+
 # Market type aliases for user input
 MARKET_TYPES: Dict[str, str] = {
     "1x2": "match_result",

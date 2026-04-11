@@ -27,8 +27,9 @@ from rich.table import Table
 
 from agent import FootballPredictionAgent
 from config import LEAGUES, MARKETS, MARKET_TYPES
-from utils.display import print_prediction, format_confidence_bar
 from config.settings import get_settings
+from collectors import get_collector
+from utils.display import print_prediction, format_confidence_bar
 
 console = Console()
 
@@ -44,7 +45,9 @@ def get_agent(provider: str = None, model: str = None) -> FootballPredictionAgen
         FootballPredictionAgent instance
     """
     try:
-        agent = FootballPredictionAgent(provider=provider, model=model)
+        settings = get_settings()
+        collector = get_collector(settings)
+        agent = FootballPredictionAgent(provider=provider, model=model, collector=collector)
 
         # Show provider info
         if provider == "ollama" or (provider is None and get_settings().llm_provider == "ollama"):

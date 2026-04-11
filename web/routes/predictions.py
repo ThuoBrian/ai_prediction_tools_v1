@@ -6,6 +6,8 @@ from pydantic import BaseModel, Field
 
 from agent import FootballPredictionAgent
 from config import LEAGUES, MARKETS, MARKET_TYPES
+from config.settings import get_settings
+from collectors import get_collector
 from utils.display import format_prediction_output
 
 router = APIRouter()
@@ -19,7 +21,9 @@ def get_agent(provider: str = None, model: str = None) -> FootballPredictionAgen
     key = f"{provider or 'default'}_{model or 'default'}"
     if key not in _agents:
         try:
-            _agents[key] = FootballPredictionAgent(provider=provider, model=model)
+            settings = get_settings()
+            collector = get_collector(settings)
+            _agents[key] = FootballPredictionAgent(provider=provider, model=model, collector=collector)
         except ValueError as e:
             raise HTTPException(status_code=500, detail=str(e))
     return _agents[key]

@@ -19,7 +19,7 @@
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto;
             padding: 20px;
         }
@@ -27,7 +27,7 @@
         /* Header */
         header {
             text-align: center;
-            padding: 40px 20px;
+            padding: 30px 20px;
         }
 
         header h1 {
@@ -44,22 +44,52 @@
             font-size: 1.1rem;
         }
 
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 10px;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            border: none;
+            background: rgba(255,255,255,0.05);
+            color: #94a3b8;
+            border-radius: 8px 8px 0 0;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        .tab-btn:hover {
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #00d4ff 0%, #7c3aed 100%);
+            color: #fff;
+        }
+
         /* Provider Status */
         .provider-status {
             display: flex;
             justify-content: center;
             gap: 20px;
-            margin: 20px 0;
+            margin: 15px 0;
             flex-wrap: wrap;
         }
 
         .provider-badge {
-            padding: 10px 20px;
+            padding: 8px 16px;
             border-radius: 20px;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
         }
 
         .provider-badge.ollama {
@@ -75,8 +105,8 @@
         }
 
         .provider-badge .dot {
-            width: 8px;
-            height: 8px;
+            width: 6px;
+            height: 6px;
             border-radius: 50%;
             background: currentColor;
             animation: pulse 2s infinite;
@@ -87,137 +117,145 @@
             50% { opacity: 0.5; }
         }
 
-        /* Main Grid */
-        .main-grid {
+        /* Main Layout */
+        .main-layout {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: 400px 1fr;
             gap: 30px;
-            margin-top: 30px;
+            margin-top: 20px;
         }
 
-        @media (max-width: 900px) {
-            .main-grid {
+        @media (max-width: 1000px) {
+            .main-layout {
                 grid-template-columns: 1fr;
             }
         }
 
-        /* Card Styles */
+        /* Card */
         .card {
             background: rgba(255, 255, 255, 0.05);
             border-radius: 16px;
-            padding: 30px;
+            padding: 24px;
             border: 1px solid rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
         }
 
         .card h2 {
-            font-size: 1.3rem;
+            font-size: 1.2rem;
             margin-bottom: 20px;
             color: #e2e8f0;
         }
 
-        /* Form Styles */
+        /* Form */
         .form-group {
-            margin-bottom: 20px;
+            margin-bottom: 16px;
         }
 
         .form-group label {
             display: block;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
             color: #94a3b8;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
         }
 
         .form-group input,
         .form-group select {
             width: 100%;
-            padding: 14px 16px;
-            border-radius: 10px;
+            padding: 12px 14px;
+            border-radius: 8px;
             border: 1px solid rgba(255, 255, 255, 0.2);
             background: rgba(255, 255, 255, 0.05);
             color: #fff;
-            font-size: 1rem;
-            transition: all 0.3s ease;
+            font-size: 0.95rem;
         }
 
         .form-group input:focus,
         .form-group select:focus {
             outline: none;
             border-color: #00d4ff;
-            box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.2);
         }
 
         .form-group select option {
             background: #1a1a2e;
-            color: #fff;
         }
 
-        .form-row {
+        .teams-row {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-        }
-
-        /* Teams Input */
-        .teams-input {
-            display: grid;
-            grid-template-columns: 1fr auto 1fr;
-            gap: 15px;
-            align-items: end;
-        }
-
-        .vs-divider {
-            color: #64748b;
-            font-weight: bold;
-            padding-bottom: 14px;
-        }
-
-        /* Markets */
-        .markets-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: 1fr 50px 1fr;
             gap: 10px;
-        }
-
-        .market-checkbox {
-            display: flex;
             align-items: center;
-            gap: 10px;
+        }
+
+        .vs-label {
+            text-align: center;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        /* Match List */
+        .match-list {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+        }
+
+        .match-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
             padding: 12px;
+            background: rgba(255,255,255,0.03);
             border-radius: 8px;
-            background: rgba(255, 255, 255, 0.03);
+            margin-bottom: 8px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .match-item:hover {
+            background: rgba(255,255,255,0.06);
+        }
+
+        .match-info {
+            flex: 1;
+        }
+
+        .match-teams {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .match-league {
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+
+        .match-remove {
+            background: rgba(239, 68, 68, 0.2);
+            border: none;
+            color: #ef4444;
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
             cursor: pointer;
-            transition: all 0.2s ease;
+            font-size: 1.1rem;
         }
 
-        .market-checkbox:hover {
-            background: rgba(255, 255, 255, 0.08);
-        }
-
-        .market-checkbox input {
-            width: 18px;
-            height: 18px;
-            accent-color: #00d4ff;
-        }
-
-        .market-checkbox span {
-            font-size: 0.9rem;
+        .match-remove:hover {
+            background: rgba(239, 68, 68, 0.3);
         }
 
         /* Buttons */
         .btn {
             width: 100%;
-            padding: 16px;
+            padding: 14px;
             border: none;
-            border-radius: 10px;
-            font-size: 1rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.3s ease;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
+            gap: 8px;
+            transition: all 0.2s;
         }
 
         .btn-primary {
@@ -225,32 +263,37 @@
             color: #fff;
         }
 
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 25px rgba(0, 212, 255, 0.3);
         }
 
         .btn-primary:disabled {
             opacity: 0.6;
             cursor: not-allowed;
-            transform: none;
         }
 
         .btn-secondary {
-            background: rgba(255, 255, 255, 0.1);
+            background: rgba(255,255,255,0.1);
             color: #fff;
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255,255,255,0.2);
+            margin-top: 10px;
         }
 
         .btn-secondary:hover {
-            background: rgba(255, 255, 255, 0.15);
+            background: rgba(255,255,255,0.15);
         }
 
-        /* Loading Spinner */
+        .btn-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
         .spinner {
-            width: 20px;
-            height: 20px;
-            border: 2px solid rgba(255, 255, 255, 0.3);
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(255,255,255,0.3);
             border-top-color: #fff;
             border-radius: 50%;
             animation: spin 0.8s linear infinite;
@@ -260,221 +303,254 @@
             to { transform: rotate(360deg); }
         }
 
-        /* Results Section */
-        .results-section {
-            margin-top: 30px;
+        /* Best Bets Section */
+        .best-bets {
+            margin-bottom: 30px;
         }
 
-        .match-header {
+        .best-bets h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            margin-bottom: 25px;
-            padding-bottom: 15px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            gap: 10px;
         }
 
-        .match-header h3 {
+        .best-bets h3 .emoji {
             font-size: 1.5rem;
         }
 
-        .match-header .league {
-            background: rgba(0, 212, 255, 0.2);
-            color: #00d4ff;
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-        }
-
-        /* Confidence Bar */
-        .confidence-section {
-            margin-bottom: 25px;
-        }
-
-        .confidence-label {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 8px;
-            font-size: 0.9rem;
-        }
-
-        .confidence-bar {
-            height: 10px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 5px;
-            overflow: hidden;
-        }
-
-        .confidence-fill {
-            height: 100%;
-            border-radius: 5px;
-            transition: width 0.5s ease;
-        }
-
-        .confidence-fill.high { background: #22c55e; }
-        .confidence-fill.medium { background: #eab308; }
-        .confidence-fill.low { background: #f97316; }
-        .confidence-fill.very-low { background: #ef4444; }
-
-        /* Prediction Cards */
-        .prediction-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-            margin-bottom: 25px;
-        }
-
-        .prediction-card {
-            background: rgba(255, 255, 255, 0.05);
+        .best-bet-card {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.1) 0%, rgba(16, 185, 129, 0.1) 100%);
+            border: 2px solid #22c55e;
             border-radius: 12px;
             padding: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .prediction-card h4 {
-            color: #94a3b8;
-            font-size: 0.85rem;
-            margin-bottom: 10px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .prediction-card .outcome {
-            font-size: 1.8rem;
-            font-weight: 700;
-            margin-bottom: 10px;
-        }
-
-        .prediction-card .probabilities {
-            display: flex;
-            gap: 15px;
-            font-size: 0.85rem;
-            color: #94a3b8;
-        }
-
-        .prediction-card .probabilities span {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .prediction-card .probabilities .dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-        }
-
-        .prediction-card .probabilities .home { background: #22c55e; }
-        .prediction-card .probabilities .draw { background: #eab308; }
-        .prediction-card .probabilities .away { background: #ef4444; }
-
-        /* Markets Results */
-        .market-result {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 12px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .market-result:last-child {
-            border-bottom: none;
-        }
-
-        .market-result .name {
-            color: #94a3b8;
-        }
-
-        .market-result .value {
-            font-weight: 600;
-        }
-
-        /* Analysis Section */
-        .analysis-section {
-            background: rgba(0, 212, 255, 0.05);
-            border-radius: 12px;
-            padding: 20px;
-            margin-top: 20px;
-        }
-
-        .analysis-section h4 {
-            color: #00d4ff;
             margin-bottom: 15px;
         }
 
-        .analysis-section p {
-            color: #cbd5e1;
-            line-height: 1.7;
+        .best-bet-card.gold {
+            background: linear-gradient(135deg, rgba(234, 179, 8, 0.1) 0%, rgba(245, 158, 11, 0.1) 100%);
+            border-color: #eab308;
         }
 
-        /* Key Factors */
-        .factors-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
+        .best-bet-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .best-bet-match {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .best-bet-league {
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+
+        .best-bet-confidence {
+            text-align: right;
+        }
+
+        .best-bet-confidence .value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #22c55e;
+        }
+
+        .best-bet-card.gold .best-bet-confidence .value {
+            color: #eab308;
+        }
+
+        .best-bet-confidence .label {
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+
+        .best-bet-prediction {
+            display: flex;
             gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .best-bet-outcome {
+            background: rgba(255,255,255,0.1);
+            padding: 10px 20px;
+            border-radius: 8px;
+        }
+
+        .best-bet-outcome .label {
+            font-size: 0.75rem;
+            color: #94a3b8;
+            margin-bottom: 4px;
+        }
+
+        .best-bet-outcome .value {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* All Predictions */
+        .predictions-list {
             margin-top: 20px;
         }
 
-        @media (max-width: 600px) {
-            .factors-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .factors-card {
-            background: rgba(255, 255, 255, 0.03);
-            border-radius: 10px;
-            padding: 15px;
-        }
-
-        .factors-card h5 {
+        .predictions-list h3 {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
             color: #94a3b8;
-            font-size: 0.85rem;
+        }
+
+        .prediction-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 100px;
+            gap: 15px;
+            padding: 15px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 10px;
             margin-bottom: 10px;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.05);
         }
 
-        .factors-card ul {
-            list-style: none;
+        .prediction-row:hover {
+            background: rgba(255,255,255,0.06);
         }
 
-        .factors-card li {
-            padding: 8px 0;
-            padding-left: 20px;
-            position: relative;
-            color: #e2e8f0;
-            font-size: 0.9rem;
+        .prediction-row.best {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.1) 0%, rgba(16, 185, 129, 0.05) 100%);
+            border-color: rgba(34, 197, 94, 0.3);
         }
 
-        .factors-card li::before {
-            content: '•';
-            position: absolute;
-            left: 0;
-            color: #00d4ff;
+        .pred-match {
+            font-weight: 600;
         }
 
-        .factors-card.risks li::before {
-            color: #f97316;
+        .pred-league {
+            font-size: 0.8rem;
+            color: #64748b;
         }
 
-        /* Hidden State */
-        .hidden {
-            display: none !important;
+        .pred-outcome {
+            font-weight: 600;
+            padding: 6px 12px;
+            background: rgba(0, 212, 255, 0.2);
+            border-radius: 6px;
+            text-align: center;
         }
 
-        /* Error State */
+        .pred-confidence {
+            text-align: center;
+        }
+
+        .pred-confidence .bar {
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 4px;
+        }
+
+        .pred-confidence .fill {
+            height: 100%;
+            border-radius: 3px;
+        }
+
+        .pred-confidence .fill.high { background: #22c55e; }
+        .pred-confidence .fill.medium { background: #eab308; }
+        .pred-confidence .fill.low { background: #f97316; }
+
+        .pred-markets {
+            font-size: 0.8rem;
+            color: #94a3b8;
+        }
+
+        .pred-actions button {
+            padding: 6px 12px;
+            border-radius: 6px;
+            border: none;
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        .pred-actions button:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #64748b;
+        }
+
+        .empty-state .icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+        }
+
+        /* Error */
         .error-message {
             background: rgba(239, 68, 68, 0.1);
             border: 1px solid #ef4444;
             color: #fca5a5;
             padding: 15px;
-            border-radius: 10px;
-            margin-top: 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Markets */
+        .markets-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .market-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px;
+            border-radius: 6px;
+            background: rgba(255,255,255,0.03);
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .market-checkbox:hover {
+            background: rgba(255,255,255,0.06);
+        }
+
+        .market-checkbox input {
+            width: 16px;
+            height: 16px;
+            accent-color: #00d4ff;
+        }
+
+        /* Responsive */
+        @media (max-width: 700px) {
+            .prediction-row {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+            .pred-markets, .pred-actions {
+                grid-column: span 2;
+            }
         }
 
         /* Footer */
         footer {
             text-align: center;
-            padding: 40px 20px;
+            padding: 30px 20px;
             color: #64748b;
             font-size: 0.85rem;
         }
@@ -483,10 +559,6 @@
             color: #00d4ff;
             text-decoration: none;
         }
-
-        footer a:hover {
-            text-decoration: underline;
-        }
     </style>
 </head>
 <body>
@@ -494,160 +566,166 @@
         <header>
             <h1>⚽ Football Prediction Agent</h1>
             <p>AI-powered match predictions with confidence analysis</p>
+            <p style="color: #64748b; font-size: 0.85rem; margin-top: 8px;">Engineered by <a href="https://github.com/brianthuo" target="_blank" style="color: #00d4ff; text-decoration: none;">Brian Thuo</a></p>
 
             <div class="provider-status">
                 <div class="provider-badge ollama">
                     <span class="dot"></span>
                     <span>Ollama: <span id="ollama-status">Checking...</span></span>
                 </div>
-                <div class="provider-badge anthropic" id="claude-badge">
+                <div class="provider-badge anthropic">
                     <span class="dot"></span>
                     <span>Claude: <span id="claude-status">Not configured</span></span>
                 </div>
             </div>
         </header>
 
-        <div class="main-grid">
-            <!-- Input Form -->
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="batch">📋 Multiple Matches</button>
+            <button class="tab-btn" data-tab="single">⚽ Single Match</button>
+        </div>
+
+        <div class="main-layout">
+            <!-- Input Panel -->
             <div class="card">
-                <h2>🔮 Predict a Match</h2>
+                <h2>🎮 Add Matches</h2>
 
-                <form id="prediction-form">
-                    <div class="form-group">
-                        <label for="league">League</label>
-                        <select id="league" required>
-                            <option value="">Select a league...</option>
-                            <option value="EPL">English Premier League</option>
-                            <option value="LA_LIGA">Spanish La Liga</option>
-                            <option value="BUNDESLIGA">German Bundesliga</option>
-                            <option value="SERIE_A">Italian Serie A</option>
-                            <option value="LIGUE_1">French Ligue 1</option>
-                            <option value="CHAMPIONS_LEAGUE">UEFA Champions League</option>
-                            <option value="EUROPA_LEAGUE">UEFA Europa League</option>
-                            <option value="MLS">Major League Soccer</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label>Teams</label>
-                        <div class="teams-input">
-                            <div class="form-group" style="margin-bottom: 0;">
-                                <input type="text" id="home-team" placeholder="Home Team" required>
-                            </div>
-                            <div class="vs-divider">VS</div>
-                            <div class="form-group" style="margin-bottom: 0;">
-                                <input type="text" id="away-team" placeholder="Away Team" required>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label>Additional Markets</label>
-                        <div class="markets-grid">
-                            <label class="market-checkbox">
-                                <input type="checkbox" name="markets" value="btts">
-                                <span>Both Teams To Score</span>
-                            </label>
-                            <label class="market-checkbox">
-                                <input type="checkbox" name="markets" value="over_under">
-                                <span>Over/Under 2.5 Goals</span>
-                            </label>
-                            <label class="market-checkbox">
-                                <input type="checkbox" name="markets" value="double_chance">
-                                <span>Double Chance</span>
-                            </label>
-                            <label class="market-checkbox">
-                                <input type="checkbox" name="markets" value="correct_score">
-                                <span>Correct Score</span>
-                            </label>
-                        </div>
-                    </div>
-
-                    <div class="form-row">
+                <!-- Single Match Tab -->
+                <div id="single-tab" class="hidden">
+                    <form id="single-form">
                         <div class="form-group">
-                            <label for="provider">LLM Provider</label>
-                            <select id="provider">
-                                <option value="ollama">Ollama (Local)</option>
-                                <option value="anthropic">Anthropic Claude</option>
+                            <label>League</label>
+                            <select id="single-league" required>
+                                <option value="">Select league...</option>
+                                <option value="EPL">English Premier League</option>
+                                <option value="LA_LIGA">Spanish La Liga</option>
+                                <option value="BUNDESLIGA">German Bundesliga</option>
+                                <option value="SERIE_A">Italian Serie A</option>
+                                <option value="LIGUE_1">French Ligue 1</option>
+                                <option value="CHAMPIONS_LEAGUE">UEFA Champions League</option>
+                                <option value="EUROPA_LEAGUE">UEFA Europa League</option>
+                                <option value="MLS">Major League Soccer</option>
                             </select>
                         </div>
+
                         <div class="form-group">
-                            <label for="model">Model</label>
-                            <select id="model">
-                                <option value="llama3.2">llama3.2</option>
-                                <option value="llama3.1">llama3.1</option>
-                                <option value="mistral">mistral</option>
+                            <label>Teams</label>
+                            <div class="teams-row">
+                                <input type="text" id="single-home" placeholder="Home Team" required>
+                                <span class="vs-label">VS</span>
+                                <input type="text" id="single-away" placeholder="Away Team" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Markets (optional)</label>
+                            <div class="markets-row">
+                                <label class="market-checkbox">
+                                    <input type="checkbox" name="single-markets" value="btts">
+                                    <span>Both Teams To Score</span>
+                                </label>
+                                <label class="market-checkbox">
+                                    <input type="checkbox" name="single-markets" value="over_under">
+                                    <span>Over/Under 2.5</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" id="single-submit">
+                            <span>Analyze Match</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Batch Tab -->
+                <div id="batch-tab">
+                    <form id="batch-form">
+                        <div class="form-group">
+                            <label>League</label>
+                            <select id="batch-league">
+                                <option value="">Select league (or leave empty)</option>
+                                <option value="EPL">English Premier League</option>
+                                <option value="LA_LIGA">Spanish La Liga</option>
+                                <option value="BUNDESLIGA">German Bundesliga</option>
+                                <option value="SERIE_A">Italian Serie A</option>
+                                <option value="LIGUE_1">French Ligue 1</option>
+                                <option value="CHAMPIONS_LEAGUE">UEFA Champions League</option>
+                                <option value="EUROPA_LEAGUE">UEFA Europa League</option>
+                                <option value="MLS">Major League Soccer</option>
                             </select>
                         </div>
+
+                        <div class="form-group">
+                            <label>Teams</label>
+                            <div class="teams-row">
+                                <input type="text" id="batch-home" placeholder="Home Team">
+                                <span class="vs-label">VS</span>
+                                <input type="text" id="batch-away" placeholder="Away Team">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Markets</label>
+                            <div class="markets-row">
+                                <label class="market-checkbox">
+                                    <input type="checkbox" name="batch-markets" value="btts" checked>
+                                    <span>Both Teams To Score</span>
+                                </label>
+                                <label class="market-checkbox">
+                                    <input type="checkbox" name="batch-markets" value="over_under" checked>
+                                    <span>Over/Under 2.5</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="button" class="btn btn-secondary" id="add-match-btn">
+                            ➕ Add Match
+                        </button>
+                    </form>
+
+                    <div class="match-list" id="match-list">
+                        <!-- Match items will be added here -->
                     </div>
 
-                    <button type="submit" class="btn btn-primary" id="submit-btn">
-                        <span>Analyze Match</span>
-                    </button>
-                </form>
-            </div>
-
-            <!-- Results -->
-            <div class="card results-section" id="results-section">
-                <div id="results-placeholder">
-                    <div style="text-align: center; padding: 60px 20px; color: #64748b;">
-                        <div style="font-size: 4rem; margin-bottom: 20px;">📊</div>
-                        <p>Enter match details and click "Analyze Match" to get predictions</p>
+                    <div class="btn-row">
+                        <button class="btn btn-secondary" id="clear-btn">🗑️ Clear All</button>
+                        <button class="btn btn-primary" id="analyze-all-btn">
+                            <span>🎯 Analyze All</span>
+                        </button>
                     </div>
                 </div>
 
+                <!-- Settings -->
+                <div class="form-group" style="margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);">
+                    <label>Model</label>
+                    <select id="model-select">
+                        <option value="llama3.2">llama3.2 (Fast)</option>
+                        <option value="mistral">mistral</option>
+                        <option value="llama3.1">llama3.1 (Large)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Results Panel -->
+            <div class="card">
+                <div id="results-placeholder" class="empty-state">
+                    <div class="icon">📊</div>
+                    <p>Add matches and click "Analyze All" to get predictions</p>
+                    <p style="margin-top: 10px; font-size: 0.85rem;">The AI will recommend the best outcomes across all matches</p>
+                </div>
+
                 <div id="results-content" class="hidden">
-                    <div class="match-header">
-                        <h3 id="match-title">Home vs Away</h3>
-                        <span class="league" id="match-league">EPL</span>
+                    <!-- Best Bets -->
+                    <div class="best-bets" id="best-bets-section">
+                        <h3><span class="emoji">🏆</span> Best Bets</h3>
+                        <div id="best-bets-list"></div>
                     </div>
 
-                    <div class="confidence-section">
-                        <div class="confidence-label">
-                            <span>Overall Confidence</span>
-                            <span id="confidence-value">75%</span>
-                        </div>
-                        <div class="confidence-bar">
-                            <div class="confidence-fill medium" id="confidence-bar" style="width: 75%;"></div>
-                        </div>
-                    </div>
-
-                    <div class="prediction-grid">
-                        <div class="prediction-card">
-                            <h4>Match Result</h4>
-                            <div class="outcome" id="result-outcome">Draw</div>
-                            <div class="probabilities">
-                                <span><span class="dot home"></span>Home: <span id="prob-home">35%</span></span>
-                                <span><span class="dot draw"></span>Draw: <span id="prob-draw">30%</span></span>
-                                <span><span class="dot away"></span>Away: <span id="prob-away">35%</span></span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div id="markets-results" class="card" style="margin-top: 20px; padding: 20px;">
-                        <h4 style="margin-bottom: 15px; color: #94a3b8;">Additional Markets</h4>
-                        <div id="markets-list"></div>
-                    </div>
-
-                    <div class="analysis-section">
-                        <h4>💡 Analysis</h4>
-                        <p id="analysis-text">Loading analysis...</p>
-                    </div>
-
-                    <div class="factors-grid">
-                        <div class="factors-card">
-                            <h5>Key Factors</h5>
-                            <ul id="key-factors"></ul>
-                        </div>
-                        <div class="factors-card risks">
-                            <h5>⚠️ Risk Factors</h5>
-                            <ul id="risk-factors"></ul>
-                        </div>
-                    </div>
-
-                    <div id="data-warnings" class="factors-card" style="margin-top: 15px; border: 1px solid rgba(249, 115, 22, 0.3);">
-                        <h5 style="color: #f97316;">📋 Data Quality Notes</h5>
-                        <ul id="warnings-list"></ul>
+                    <!-- All Predictions -->
+                    <div class="predictions-list">
+                        <h3>📋 All Predictions</h3>
+                        <div id="predictions-container"></div>
                     </div>
                 </div>
 
@@ -658,93 +736,290 @@
         </div>
 
         <footer>
-            <p>Powered by <a href="https://ollama.ai" target="_blank">Ollama</a> & <a href="https://anthropic.com" target="_blank">Claude</a> | <a href="/docs" target="_blank">API Docs</a></p>
+            <p>Powered by <a href="https://ollama.ai" target="_blank">Ollama</a> & <a href="https://anthropic.com" target="_blank">Claude</a></p>
+            <p style="margin-top: 8px; font-size: 0.8rem;">Engineered by <strong>Brian Thuo</strong></p>
         </footer>
     </div>
 
     <script>
-        // API Base URL
         const API_BASE = window.location.origin;
 
-        // DOM Elements
-        const form = document.getElementById('prediction-form');
-        const submitBtn = document.getElementById('submit-btn');
+        // State
+        let matches = [];
+        let results = [];
+        let currentTab = 'batch';
+
+        // DOM
+        const matchList = document.getElementById('match-list');
         const resultsPlaceholder = document.getElementById('results-placeholder');
         const resultsContent = document.getElementById('results-content');
         const errorContainer = document.getElementById('error-container');
-        const providerSelect = document.getElementById('provider');
-        const modelSelect = document.getElementById('model');
 
-        // Check provider status on load
-        async function checkProviders() {
-            try {
-                const response = await fetch(`${API_BASE}/api/providers`);
-                const data = await response.json();
+        // Tabs
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentTab = btn.dataset.tab;
 
-                data.providers.forEach(provider => {
-                    const statusEl = document.getElementById(`${provider.provider}-status`);
-                    if (statusEl) {
-                        statusEl.textContent = provider.available ? 'Available' : 'Unavailable';
-                    }
-                });
-            } catch (error) {
-                document.getElementById('ollama-status').textContent = 'Local';
-            }
-        }
-
-        // Update model options based on provider
-        providerSelect.addEventListener('change', () => {
-            const provider = providerSelect.value;
-            const models = {
-                ollama: [
-                    { value: 'llama3.2', text: 'llama3.2 (Recommended)' },
-                    { value: 'llama3.1', text: 'llama3.1' },
-                    { value: 'mistral', text: 'mistral' },
-                    { value: 'gemma4:31b-cloud', text: 'gemma4:31b-cloud' },
-                ],
-                anthropic: [
-                    { value: 'claude-sonnet-4-6', text: 'claude-sonnet-4-6 (Recommended)' },
-                    { value: 'claude-opus-4-6', text: 'claude-opus-4-6' },
-                ]
-            };
-
-            modelSelect.innerHTML = models[provider].map(m =>
-                `<option value="${m.value}">${m.text}</option>`
-            ).join('');
+                document.getElementById('batch-tab').classList.toggle('hidden', currentTab !== 'batch');
+                document.getElementById('single-tab').classList.toggle('hidden', currentTab !== 'single');
+            });
         });
 
-        // Handle form submission
-        form.addEventListener('submit', async (e) => {
+        // Add match
+        document.getElementById('add-match-btn').addEventListener('click', () => {
+            const home = document.getElementById('batch-home').value.trim();
+            const away = document.getElementById('batch-away').value.trim();
+            const league = document.getElementById('batch-league').value || 'EPL';
+
+            if (!home || !away) {
+                alert('Please enter both teams');
+                return;
+            }
+
+            const match = {
+                id: Date.now(),
+                home_team: home,
+                away_team: away,
+                league: league,
+                markets: Array.from(document.querySelectorAll('input[name="batch-markets"]:checked')).map(cb => cb.value)
+            };
+
+            matches.push(match);
+            renderMatchList();
+
+            // Clear inputs
+            document.getElementById('batch-home').value = '';
+            document.getElementById('batch-away').value = '';
+        });
+
+        // Render match list
+        function renderMatchList() {
+            matchList.innerHTML = matches.map(m => `
+                <div class="match-item" data-id="${m.id}">
+                    <div class="match-info">
+                        <div class="match-teams">${m.home_team} vs ${m.away_team}</div>
+                        <div class="match-league">${m.league}</div>
+                    </div>
+                    <button class="match-remove" onclick="removeMatch(${m.id})">×</button>
+                </div>
+            `).join('');
+
+            document.getElementById('clear-btn').style.display = matches.length > 0 ? 'block' : 'none';
+        }
+
+        // Remove match
+        window.removeMatch = function(id) {
+            matches = matches.filter(m => m.id !== id);
+            renderMatchList();
+        };
+
+        // Clear all
+        document.getElementById('clear-btn').addEventListener('click', () => {
+            matches = [];
+            results = [];
+            renderMatchList();
+            resultsPlaceholder.classList.remove('hidden');
+            resultsContent.classList.add('hidden');
+        });
+
+        // Analyze all
+        document.getElementById('analyze-all-btn').addEventListener('click', async () => {
+            if (matches.length === 0) {
+                alert('Please add at least one match');
+                return;
+            }
+
+            const btn = document.getElementById('analyze-all-btn');
+            btn.disabled = true;
+            btn.innerHTML = '<div class="spinner"></div><span>Analyzing...</span>';
+
+            errorContainer.classList.add('hidden');
+
+            try {
+                const response = await fetch(`${API_BASE}/api/predict/batch`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(matches.map(m => ({
+                        home_team: m.home_team,
+                        away_team: m.away_team,
+                        league: m.league,
+                        markets: m.markets.length > 0 ? m.markets : null,
+                        model: document.getElementById('model-select').value
+                    })))
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.detail || 'Prediction failed');
+                }
+
+                results = data;
+                displayResults();
+
+            } catch (error) {
+                document.getElementById('error-message').textContent = error.message;
+                errorContainer.classList.remove('hidden');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<span>🎯 Analyze All</span>';
+            }
+        });
+
+        // Display results
+        function displayResults() {
+            if (results.length === 0) {
+                resultsPlaceholder.classList.remove('hidden');
+                resultsContent.classList.add('hidden');
+                return;
+            }
+
+            resultsPlaceholder.classList.add('hidden');
+            resultsContent.classList.remove('hidden');
+
+            // Sort by confidence (highest first)
+            const sorted = [...results].sort((a, b) => (b.overall_confidence || 0) - (a.overall_confidence || 0));
+
+            // Best bets (top 3)
+            const bestBets = sorted.filter(r => !r.error).slice(0, 3);
+            const bestBetsList = document.getElementById('best-bets-list');
+            bestBetsList.innerHTML = bestBets.map((r, i) => `
+                <div class="best-bet-card ${i === 0 ? 'gold' : ''}">
+                    <div class="best-bet-header">
+                        <div>
+                            <div class="best-bet-match">${r.home_team} vs ${r.away_team}</div>
+                            <div class="best-bet-league">${r.league}</div>
+                        </div>
+                        <div class="best-bet-confidence">
+                            <div class="value">${Math.round(r.overall_confidence * 100)}%</div>
+                            <div class="label">${r.overall_confidence_level}</div>
+                        </div>
+                    </div>
+                    <div class="best-bet-prediction">
+                        <div class="best-bet-outcome">
+                            <div class="label">Result</div>
+                            <div class="value">${formatResult(r.match_result.result)}</div>
+                        </div>
+                        ${r.markets && Object.keys(r.markets).length > 0 ? `
+                            <div class="best-bet-outcome">
+                                <div class="label">Top Market</div>
+                                <div class="value">${formatTopMarket(r.markets)}</div>
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `).join('');
+
+            // All predictions
+            const container = document.getElementById('predictions-container');
+            container.innerHTML = sorted.map((r, i) => {
+                if (r.error) {
+                    return `
+                        <div class="prediction-row">
+                            <div class="pred-match">${matches[i]?.home_team || 'Unknown'} vs ${matches[i]?.away_team || 'Unknown'}</div>
+                            <div style="color: #ef4444;">Error: ${r.error}</div>
+                        </div>
+                    `;
+                }
+
+                const isBest = i < 3;
+                const conf = Math.round(r.overall_confidence * 100);
+                const level = r.overall_confidence_level.toLowerCase().replace('_', '-');
+
+                return `
+                    <div class="prediction-row ${isBest ? 'best' : ''}">
+                        <div>
+                            <div class="pred-match">${r.home_team} vs ${r.away_team}</div>
+                            <div class="pred-league">${r.league}</div>
+                        </div>
+                        <div class="pred-outcome">${formatResult(r.match_result.result)}</div>
+                        <div class="pred-confidence">
+                            <div>${conf}%</div>
+                            <div class="bar">
+                                <div class="fill ${level}" style="width: ${conf}%"></div>
+                            </div>
+                        </div>
+                        <div class="pred-markets">${formatMarkets(r.markets)}</div>
+                        <div class="pred-actions">
+                            <button onclick="showDetails(${i})">Details</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Show details
+        window.showDetails = function(index) {
+            const r = results[index];
+            alert(`${r.home_team} vs ${r.away_team}\n\n` +
+                  `Result: ${formatResult(r.match_result.result)} (${Math.round(r.overall_confidence * 100)}%)\n\n` +
+                  `Analysis:\n${r.reasoning}\n\n` +
+                  `Key Factors:\n${(r.key_factors || []).join('\n')}`);
+        };
+
+        // Formatters
+        function formatResult(result) {
+            const map = {
+                'home_win': 'Home Win',
+                'draw': 'Draw',
+                'away_win': 'Away Win'
+            };
+            return map[result] || result;
+        }
+
+        function formatTopMarket(markets) {
+            if (!markets || Object.keys(markets).length === 0) return '-';
+            const [name, data] = Object.entries(markets)[0];
+            return `${formatPrediction(data.prediction)} (${Math.round(data.confidence * 100)}%)`;
+        }
+
+        function formatMarkets(markets) {
+            if (!markets || Object.keys(markets).length === 0) return '-';
+            return Object.entries(markets)
+                .map(([name, data]) => `${formatMarketName(name)}: ${formatPrediction(data.prediction)}`)
+                .join(', ');
+        }
+
+        function formatMarketName(name) {
+            return name.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+        }
+
+        function formatPrediction(pred) {
+            if (pred === 'yes' || pred === 'no') return pred.toUpperCase();
+            if (pred === 'over' || pred === 'under') return pred.toUpperCase();
+            return pred.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+        }
+
+        // Single match form
+        document.getElementById('single-form').addEventListener('submit', async (e) => {
             e.preventDefault();
 
-            const homeTeam = document.getElementById('home-team').value;
-            const awayTeam = document.getElementById('away-team').value;
-            const league = document.getElementById('league').value;
-            const provider = providerSelect.value;
-            const model = modelSelect.value;
+            const home = document.getElementById('single-home').value.trim();
+            const away = document.getElementById('single-away').value.trim();
+            const league = document.getElementById('single-league').value;
+            const markets = Array.from(document.querySelectorAll('input[name="single-markets"]:checked')).map(cb => cb.value);
 
-            // Get selected markets
-            const markets = Array.from(document.querySelectorAll('input[name="markets"]:checked'))
-                .map(cb => cb.value);
+            if (!home || !away) {
+                alert('Please enter both teams');
+                return;
+            }
 
-            // Show loading state
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = '<div class="spinner"></div><span>Analyzing...</span>';
-            resultsPlaceholder.classList.add('hidden');
-            resultsContent.classList.add('hidden');
-            errorContainer.classList.add('hidden');
+            const btn = document.getElementById('single-submit');
+            btn.disabled = true;
+            btn.innerHTML = '<div class="spinner"></div><span>Analyzing...</span>';
 
             try {
                 const response = await fetch(`${API_BASE}/api/predict`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
-                        home_team: homeTeam,
-                        away_team: awayTeam,
-                        league: league,
+                        home_team: home,
+                        away_team: away,
+                        league: league || 'EPL',
                         markets: markets.length > 0 ? markets : null,
-                        provider: provider,
-                        model: model
+                        model: document.getElementById('model-select').value
                     })
                 });
 
@@ -754,114 +1029,33 @@
                     throw new Error(data.detail || 'Prediction failed');
                 }
 
-                displayResults(data);
+                results = [data];
+                matches = [{ id: 1, home_team: home, away_team: away, league: league || 'EPL' }];
+                displayResults();
 
             } catch (error) {
-                showError(error.message);
+                document.getElementById('error-message').textContent = error.message;
+                errorContainer.classList.remove('hidden');
             } finally {
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = '<span>Analyze Match</span>';
+                btn.disabled = false;
+                btn.innerHTML = '<span>Analyze Match</span>';
             }
         });
 
-        // Display results
-        function displayResults(data) {
-            // Match header
-            document.getElementById('match-title').textContent = `${data.home_team} vs ${data.away_team}`;
-            document.getElementById('match-league').textContent = data.league;
-
-            // Confidence
-            const confidence = Math.round(data.overall_confidence * 100);
-            document.getElementById('confidence-value').textContent = `${confidence}%`;
-            const confidenceBar = document.getElementById('confidence-bar');
-            confidenceBar.style.width = `${confidence}%`;
-            confidenceBar.className = `confidence-fill ${data.overall_confidence_level.toLowerCase().replace('_', '-')}`;
-
-            // Match result
-            const resultMap = {
-                'home_win': 'Home Win',
-                'draw': 'Draw',
-                'away_win': 'Away Win'
-            };
-            document.getElementById('result-outcome').textContent = resultMap[data.match_result.result] || data.match_result.result;
-
-            const probs = data.match_result.probabilities || {
-                home_win: data.match_result.home_win_probability,
-                draw: data.match_result.draw_probability,
-                away_win: data.match_result.away_win_probability
-            };
-            document.getElementById('prob-home').textContent = `${Math.round((probs.home_win || 0.33) * 100)}%`;
-            document.getElementById('prob-draw').textContent = `${Math.round((probs.draw || 0.33) * 100)}%`;
-            document.getElementById('prob-away').textContent = `${Math.round((probs.away_win || 0.33) * 100)}%`;
-
-            // Markets
-            const marketsList = document.getElementById('markets-list');
-            marketsList.innerHTML = '';
-
-            if (data.markets && Object.keys(data.markets).length > 0) {
-                document.getElementById('markets-results').classList.remove('hidden');
-
-                Object.entries(data.markets).forEach(([name, market]) => {
-                    const div = document.createElement('div');
-                    div.className = 'market-result';
-                    div.innerHTML = `
-                        <span class="name">${formatMarketName(name)}</span>
-                        <span class="value">${formatPrediction(market.prediction)} (${Math.round(market.confidence * 100)}%)</span>
-                    `;
-                    marketsList.appendChild(div);
+        // Check providers
+        async function checkProviders() {
+            try {
+                const response = await fetch(`${API_BASE}/api/providers`);
+                const data = await response.json();
+                data.providers.forEach(p => {
+                    const el = document.getElementById(`${p.provider}-status`);
+                    if (el) el.textContent = p.available ? 'Available' : 'Unavailable';
                 });
-            } else {
-                document.getElementById('markets-results').classList.add('hidden');
+            } catch (e) {
+                document.getElementById('ollama-status').textContent = 'Local';
             }
-
-            // Analysis
-            document.getElementById('analysis-text').textContent = data.reasoning || 'No analysis available.';
-
-            // Key factors
-            const keyFactorsList = document.getElementById('key-factors');
-            keyFactorsList.innerHTML = (data.key_factors || []).map(f => `<li>${f}</li>`).join('');
-
-            // Risk factors
-            const riskFactorsList = document.getElementById('risk-factors');
-            riskFactorsList.innerHTML = (data.risks || []).map(r => `<li>${r}</li>`).join('');
-
-            // Data warnings
-            const warningsList = document.getElementById('warnings-list');
-            const dataWarnings = document.getElementById('data-warnings');
-
-            if (data.data_warnings && data.data_warnings.length > 0) {
-                warningsList.innerHTML = data.data_warnings.map(w => `<li>${w}</li>`).join('');
-                dataWarnings.classList.remove('hidden');
-            } else {
-                dataWarnings.classList.add('hidden');
-            }
-
-            // Show results
-            resultsPlaceholder.classList.add('hidden');
-            resultsContent.classList.remove('hidden');
         }
 
-        // Show error
-        function showError(message) {
-            document.getElementById('error-message').textContent = message;
-            resultsPlaceholder.classList.add('hidden');
-            resultsContent.classList.add('hidden');
-            errorContainer.classList.remove('hidden');
-        }
-
-        // Format market name
-        function formatMarketName(name) {
-            return name.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
-        }
-
-        // Format prediction
-        function formatPrediction(pred) {
-            if (pred === 'yes' || pred === 'no') return pred.toUpperCase();
-            if (pred === 'over' || pred === 'under') return pred.toUpperCase();
-            return pred.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
-        }
-
-        // Initialize
         checkProviders();
     </script>
 </body>

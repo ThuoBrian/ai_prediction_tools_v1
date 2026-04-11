@@ -32,6 +32,19 @@ class Settings(BaseSettings):
     request_timeout: int = Field(default=30, alias="REQUEST_TIMEOUT")
     max_retries: int = Field(default=3, alias="MAX_RETRIES")
 
+    # Data collector settings
+    collector_type: Literal["api_football", "web"] = Field(
+        default="api_football", alias="COLLECTOR_TYPE"
+    )
+
+    # API-Football settings
+    football_api_key: Optional[str] = Field(default=None, alias="FOOTBALL_API_KEY")
+    football_api_base_url: str = Field(
+        default="https://v3.football.api-sports.io", alias="FOOTBALL_API_BASE_URL"
+    )
+    football_api_daily_limit: int = Field(default=100, alias="FOOTBALL_API_DAILY_LIMIT")
+    football_api_rpm_limit: int = Field(default=10, alias="FOOTBALL_API_RPM_LIMIT")
+
     # API settings
     api_host: str = Field(default="0.0.0.0", alias="API_HOST")
     api_port: int = Field(default=8000, alias="API_PORT")
