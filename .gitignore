@@ -1,12 +1,70 @@
-# Byte-compiled / optimized / DLL files
+# ============================================
+# PYTHON - Byte-compiled / optimized / DLL files
+# ============================================
 __pycache__/
 *.py[cod]
 *$py.class
-
-# C extensions
 *.so
 
-# Distribution / packaging
+# ============================================
+# ENVIRONMENT & SECRETS (CRITICAL - NEVER COMMIT)
+# ============================================
+.env
+.env.local
+.env.*.local
+.env.production
+.env.development
+*.env
+
+# API Keys and Secrets
+secrets/
+.secrets/
+*.secret
+*.key
+*.pem
+*.p12
+*.pfx
+credentials.json
+service-account.json
+*_credentials.json
+.secrets.yaml
+.secrets.yml
+secrets.yaml
+secrets.yml
+
+# Auth tokens and sessions
+*.token
+.auth
+.sessions
+.session
+
+# ============================================
+# SECURITY - Sensitive Files
+# ============================================
+# Private keys
+*.private
+*.private.key
+id_rsa*
+id_ed25519*
+*.ssh/
+
+# Certificates
+*.crt
+*.cer
+*.csr
+*.der
+*.p7b
+*.p7c
+
+# Password files
+*.password
+*.passwd
+.htpasswd
+.htaccess
+
+# ============================================
+# DISTRIBUTION / PACKAGING
+# ============================================
 .Python
 build/
 develop-eggs/
@@ -26,17 +84,67 @@ share/python-wheels/
 *.egg
 MANIFEST
 
-# PyInstaller
-#  Usually these files are written by a python script from a template
-#  before PyInstaller builds the exe, so as to inject date/other infos into it.
-*.manifest
-*.spec
+# ============================================
+# VIRTUAL ENVIRONMENTS
+# ============================================
+venv/
+.venv/
+env/
+.env/
+ENV/
+env.bak/
+venv.bak/
+.envrc
 
-# Installer logs
-pip-log.txt
-pip-delete-this-directory.txt
+# ============================================
+# IDE / EDITORS
+# ============================================
+# VS Code
+.vscode/
+*.code-workspace
+.history/
 
-# Unit test / coverage reports
+# PyCharm / JetBrains
+.idea/
+*.iml
+*.ipr
+*.iws
+.idea_modules/
+out/
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim / Neovim
+*.swp
+*.swo
+*~
+.*.sw?
+.netrwhist
+
+# Emacs
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+auto-save-list/
+tramp
+.\#*
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+jupyter_notebook_config.py
+
+# Spyder
+.spyderproject
+.spyproject
+.spyderworkspace
+
+# ============================================
+# TESTING & COVERAGE
+# ============================================
 htmlcov/
 .tox/
 .nox/
@@ -49,133 +157,252 @@ coverage.xml
 *.py,cover
 .hypothesis/
 .pytest_cache/
-cover/
+pytestdebug.log
+.pytest_tmp/
+test-results/
+.npm/
 
-# Translations
-*.mo
-*.pot
-
-# Django stuff:
+# ============================================
+# LOGS & DEBUGGING
+# ============================================
 *.log
-local_settings.py
+*.log.*
+logs/
+*.out
+nohup.out
+*.pid
+*.seed
+*.pid.lock
+.debug/
+
+# ============================================
+# DATABASE FILES
+# ============================================
+*.db
+*.sqlite
+*.sqlite3
+*.sql
+*.db-journal
+*.db-wal
+*.db-shm
 db.sqlite3
 db.sqlite3-journal
+*.dump
+*.backup
 
-# Flask stuff:
-instance/
-.webassets-cache
+# ============================================
+# CACHE FILES
+# ============================================
+.cache/
+cache/
+*.cache
+.cachetools/
+.tmp/
+temp/
+tmp/
+*.tmp
+*.temp
 
-# Scrapy stuff:
-.scrapy
+# ============================================
+# OS-SPECIFIC FILES
+# ============================================
+# macOS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+.TemporaryItems
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDouble
+.LSOverride
+._*
 
-# Sphinx documentation
-docs/_build/
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.lnk
+*.lnk
 
-# PyBuilder
-.pybuilder/
-target/
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
 
-# Jupyter Notebook
-.ipynb_checkpoints
+# ============================================
+# PACKAGE MANAGERS
+# ============================================
+# pip
+pip-log.txt
+pip-delete-this-directory.txt
 
-# IPython
-profile_default/
-ipython_config.py
+# Poetry
+poetry.lock
+.poetry/
+poetry.toml
 
-# pyenv
-#   For a library or package, you might want to ignore these files since the code is
-#   intended to run in multiple environments; otherwise, check them in:
-# .python-version
+# Pipenv
+Pipfile.lock
 
-# pipenv
-#   According to pypa/pipenv#598, it is recommended to include Pipfile.lock in version control.
-#   However, in case of collaboration, if having platform-specific dependencies or dependencies
-#   having no cross-platform support, pipenv may install dependencies that don't work, or not
-#   install all needed dependencies.
-#Pipfile.lock
+# uv
+uv.lock
+.uv/
 
-# UV
-#   Similar to Pipfile.lock, it is generally recommended to include uv.lock in version control.
-#   This is especially recommended for binary packages to ensure reproducibility, and is more
-#   commonly ignored for libraries.
-#uv.lock
-
-# poetry
-#   Similar to Pipfile.lock, it is generally recommended to include poetry.lock in version control.
-#   This is especially recommended for binary packages to ensure reproducibility, and is more
-#   commonly ignored for libraries.
-#   https://python-poetry.org/docs/basic-usage/#commit-your-poetrylock-file-to-version-control
-#poetry.lock
-
-# pdm
-#   Similar to Pipfile.lock, it is generally recommended to include pdm.lock in version control.
-#pdm.lock
-#   pdm stores project-wide configurations in .pdm.toml, but it is recommended to not include it
-#   in version control.
-#   https://pdm.fming.dev/latest/usage/project/#working-with-version-control
+# PDM
 .pdm.toml
 .pdm-python
 .pdm-build/
-
-# PEP 582; used by e.g. github.com/David-OConnor/pyflow and github.com/pdm-project/pdm
 __pypackages__/
 
-# Celery stuff
+# Conda
+.conda/
+
+# ============================================
+# FRAMEWORK SPECIFIC
+# ============================================
+# Django
+*.pot
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+/static/
+/media/
+
+# Flask
+instance/
+.webassets-cache
+
+# FastAPI
+*.db
+
+# Celery
 celerybeat-schedule
 celerybeat.pid
 
-# SageMath parsed files
-*.sage.py
+# ============================================
+# AI/ML SPECIFIC
+# ============================================
+# Model weights and checkpoints
+*.pt
+*.pth
+*.h5
+*.hdf5
+*.onnx
+*.pb
+*.tflite
+*.weights
+*.bin
+checkpoints/
+models/*.bin
+models/*.pt
 
-# Environments
-.env
-.venv
-env/
-venv/
-ENV/
-env.bak/
-venv.bak/
+# Training data
+data/raw/
+data/processed/
+*.csv.gz
+*.parquet
 
-# Spyder project settings
-.spyderproject
-.spyproject
+# TensorBoard
+runs/
+tensorboard/
 
-# Rope project settings
-.ropeproject
+# MLflow
+mlruns/
+mlartifacts/
 
-# mkdocs documentation
-/site
+# ============================================
+# DOCKER & CONTAINERS
+# ============================================
+.docker/
+docker-compose.override.yml
+*.dockerfile.bak
 
-# mypy
-.mypy_cache/
-.dmypy.json
-dmypy.json
+# ============================================
+# TERRAFORM & IAC
+# ============================================
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
 
-# Pyre type checker
-.pyre/
+# ============================================
+# MONITORING & OBSERVABILITY
+# ============================================
+prometheus_data/
+grafana_data/
+alertmanager_data/
 
-# pytype static type analyzer
-.pytype/
+# ============================================
+# MISC
+# ============================================
+# Backup files
+*.bak
+*.backup
+*.old
+*.orig
+*.original
 
-# Cython debug symbols
-cython_debug/
+# Compressed files (uncomment if needed)
+# *.zip
+# *.tar.gz
+# *.rar
+# *.7z
 
-# PyCharm
-#  JetBrains specific template is maintained in a separate JetBrains.gitignore that can
-#  be found at https://github.com/github/gitignore/blob/main/Global/JetBrains.gitignore
-#  and can be added to the global gitignore or merged into this file.  For a more nuclear
-#  option (not recommended) you can uncomment the following to ignore the entire idea folder.
-#.idea/
+# Downloaded files
+downloads/
 
-# Ruff stuff:
-.ruff_cache/
+# Generated files
+generated/
+*.generated.*
 
-# PyPI configuration file
-.pypirc
+# Documentation builds
+docs/_build/
+site/
 
-# Cursor  
-#  Cursor is an AI-powered code editor.`.cursorignore` specifies files/directories to 
-#  exclude from AI features like autocomplete and code analysis. Recommended for sensitive data
-#  refer to https://docs.cursor.com/context/ignore-files
-.cursorignore
-.cursorindexingignore
+# Dependencies
+node_modules/
+bower_components/
+
+# ============================================
+# PROJECT SPECIFIC - Football Prediction Agent
+# ============================================
+# Cache directory for prediction data
+cache/
+
+# Output files
+output/
+results/
+
+# Notebooks (uncomment to ignore)
+# notebooks/
+# *.ipynb
+
+# Local development
+.local/
+dev-data/
+
+# ============================================
+# KEEP IMPORTANT FILES (exceptions)
+# ============================================
+# Track these files even if they match patterns above
+!.gitkeep
+!.env.example
+!requirements.txt
+!requirements-dev.txt
